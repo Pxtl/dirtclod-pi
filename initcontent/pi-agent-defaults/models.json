@@ -1,41 +1,50 @@
 {
- "providers": {
-  "llama-cpp": {
-   "baseUrl": "http://llama:9931/v1",
-   "api": "openai-completions",
-   "apiKey": "llama",
-   "compat": {
-    "supportsReasoningEffort": true
-   },
-   "models": [
-    {
-     "id": "dirtclod-agent-qwen",
-     "contextWindow": 81920,
-     "maxTokens": 16384,
-     "reasoning": true,
-     "compat": {
-      "thinkingFormat": "qwen-chat-template"
-     },
-     "thinkingLevelMap": {
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": null
-     }
-    },
-    {
-     "id": "dirtclod-north-mini-code",
-     "contextWindow": 98304,
-     "maxTokens": 32768
-    },
-    {
-     "id": "dirtclod-autocomplete-qwen",
-     "contextWindow": 8192,
-     "maxTokens": 2048
+  "providers": {
+    "llama-cpp": {
+      "baseUrl": "http://llama:9931/v1",
+      "api": "openai-completions",
+      "apiKey": "llama",
+      "compat": {
+        "supportsReasoningEffort": true
+      },
+      "models": [
+        {
+          "id": "dirtclod-agent-qwen",
+          "contextWindow": 81920,
+          "maxTokens": 32768,
+          "reasoning": true,
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort"
+              },
+              "preserve_thinking": true
+            }
+          },
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          }
+        },
+        {
+          "id": "dirtclod-north-mini-code",
+          "contextWindow": 98304,
+          "maxTokens": 32768
+        },
+        {
+          "id": "dirtclod-autocomplete-qwen",
+          "contextWindow": 8192,
+          "maxTokens": 2048
+        }
+      ]
     }
-   ]
   }
- }
 }
