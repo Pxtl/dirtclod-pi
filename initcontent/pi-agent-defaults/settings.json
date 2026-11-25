@@ -1,5 +1,6 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "tuiMode": "regular",
   "defaultProvider": "llama-cpp",
   "defaultModel": "dirtclod-agent-qwen",
   "autocompleteMaxVisible": 7,
@@ -15,8 +16,8 @@
   // setting alternate values here just seems to cause truncation.  Hardcode to
   // match `maxTokens`.
   "thinkingBudgets": {
-    "minimal": 12288,
-    "low": 12288,
+    "minimal": 2048,
+    "low": 8192,
     "medium": 12288,
     "high": 12288,
     "xhigh": 12288
@@ -24,8 +25,10 @@
   "hideThinkingBlock": false,
   "theme": "dark",
   "packages": [
-    "npm:@tmustier/pi-ralph-wiggum",
-    "npm:@pinet/model-aware-compaction"
+    "npm:juicesharp/rpiv-todo",
+    "npm:@pinet/model-aware-compaction",
+    "npm:pi-modelctl",
+    "npm:pi-introspect"
   ],
   "model-aware-compaction": {
     "compactionModel": "llama-cpp/dirtclod-agent-qwen:off"
@@ -33,7 +36,8 @@
   // 30 minutes.  Compactions can take an *extremely* long time.
   "httpIdleTimeoutMs": 1800000,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@tmustier/pi-ralph-wiggum\",\"scope\":\"user\"}": "0.2.5",
-    "{\"source\":\"npm:@hk_net/pi-thinking-command\",\"scope\":\"user\"}": "0.1.12"
+    "{\"source\":\"npm:pi-modelctl\",\"scope\":\"user\"}": "0.1.3",
+    "{\"source\":\"npm:pi-introspect\",\"scope\":\"user\"}": "0.1.3"
+
   }
 }
