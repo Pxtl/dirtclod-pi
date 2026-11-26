@@ -50,6 +50,11 @@ LLM_AGENT_HF_REPO=VladimirGav/qwen3.8-27B-14GB-IQ4:IQ4
 
 ### Podman and Docker
 
+When using Podman, install its Docker CLI compatibility shim (commonly packaged
+as `podman-docker`) and a Compose provider supported by `podman compose` (for
+example, `podman-compose`). This project invokes `docker compose`, so that
+command must resolve to Podman and its Compose provider.
+
 If running under rootless podman (recommended), it is recommended to run
 `init-shared-group-podman.sh`.  This will create a user-group and grant your
 current user access to that group, so you can conveniently access the
@@ -59,6 +64,10 @@ agent's workspace or config files.
 
 Under rootful docker or podman, this step is not necessary. Rootless docker is
 not a supported configuration.
+
+On rootless Podman, `make init-volumes` applies default ACLs to the agent data
+and workspace directories so new files remain group-writable. This requires
+the host's `setfacl` command (`acl` package); `.ssh` is intentionally excluded.
 
 ### Using the Agent
 

@@ -33,12 +33,20 @@ done
 if docker info 2>/dev/null | grep -q 'run/user/.*/podman/podman.sock'; then
   echo "Rootless Podman detected — aligning volume ownership with agent identity"
 
+  if ! command -v setfacl >/dev/null 2>&1; then
+    echo "setfacl is required to keep new shared files group-writable without changing .ssh permissions." >&2
+    echo "Install the acl package and re-run init-volumes.sh." >&2
+    exit 1
+  fi
+
   echo "Fixing ownership and permissions under pi_coding_agent ..."
   # Shared-group fixup for the agent data dirs only. .ssh is deliberately
   # excluded: SSH requires owner-only key perms; init-pi-ssh.sh manages .ssh.
   for d in .config .npm .pi-data; do
     podman unshare chown -R "$AGENT_GID:$AGENT_GID" "$script_dir/volumes/pi-coding-agent/$d"
     podman unshare chmod -R g+rwX "$script_dir/volumes/pi-coding-agent/$d"
+    podman unshare find "$script_dir/volumes/pi-coding-agent/$d" \
+      -type d -exec setfacl -d -m g::rwx {} +
   done
   podman unshare find "$script_dir/volumes/pi-coding-agent/.config" \
     "$script_dir/volumes/pi-coding-agent/.npm" \
@@ -48,6 +56,8 @@ if docker info 2>/dev/null | grep -q 'run/user/.*/podman/podman.sock'; then
   echo "Fixing ownership and permissions under workspace ..."
   podman unshare chown -R "$AGENT_GID:$AGENT_GID" "$script_dir/volumes/workspace"
   podman unshare chmod -R g+rwX "$script_dir/volumes/workspace"
+  podman unshare find "$script_dir/volumes/workspace" \
+    -type d -exec setfacl -d -m g::rwx {} +
   podman unshare find "$script_dir/volumes/workspace" -type d -exec chmod g+s {} +
 else
   echo "Not rootless Podman — skipping uid-mapping fix (not needed on Docker)"
